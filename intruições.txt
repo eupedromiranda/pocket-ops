@@ -1,31 +1,28 @@
-=== PASSO A PASSO PARA FAZER O SACI RODAR EM CASA === 
+=== PASSO A PASSO PARA TESTAR E MONTAR O POCKET-OPS ===
 
-### PASSO 1: TESTAR O CÉREBRO DA IA NO MEU PC ATUAL
+### PASSO 1: TESTAR O ASSISTENTE LOCAL (OLLAMA) NA MÁQUINA ATUAL
+1. Acesse [https://ollama.com](https://ollama.com) e instale o Ollama no seu sistema (Linux ou Windows).
+2. Abra o terminal e baixe o modelo leve:
+   ollama run llama3.2:1b
+3. Faça um teste rápido de pergunta e encerre a sessão interativa do modelo com `/bye` (ou `Ctrl + D`).
 
-1. Baixar o instalador do Ollama em: https://ollama.com
-2. Instalar o Ollama no Windows/Linux padrão da minha máquina.
-3. Abrir o terminal (Prompt ou PowerShell) e baixar o modelo leve:
-cmd -> ollama run llama3.2:1b
-4. Esperar baixar os ~1.3 GB. Testar se responde e depois digitar 'sair'.
+### PASSO 2: TESTAR O SCRIPT PYTHON LOCALMENTE
+1. Abra a pasta do repositório `pocket-ops` no terminal.
+2. Instale as dependências do projeto:
+   pip install -r requirements.txt
+   (ou `pip install requests`)
+3. Execute o script principal:
+   python3 main.py
+4. Teste a opção de conversar com a IA e a opção de salvar nota para confirmar que `notes/notas.txt` é criado corretamente.
 
-### PASSO 2: TESTAR O MEU CODIGO PYTHON LOCAL
+### PASSO 3: PREPARAR O PENDRIVE PERSISTENTE
+1. Baixe uma ISO oficial do Debian (ou distribuição Linux leve de sua preferência).
+2. Use uma ferramenta de gravação USB com suporte a persistência (como o Rufus no Windows ou Ventoy no Linux) em um pendrive de 16 GB ou mais (8 GB apenas como teste mínimo).
+3. Defina o tamanho da persistência deixando espaço suficiente para o sistema, o modelo e as anotações.
+4. Dê boot pelo pendrive e configure o ambiente na partição persistente (Ollama, modelo `llama3.2:1b`, Python e a pasta do `pocket-ops`).
 
-1. Abrir a pasta onde clonei o repositório do GitHub.
-2. Instalar a biblioteca de rede que o script usa:
-cmd -> pip install requests
-3. Rodar o sistema principal:
-cmd -> python main.py
-4. Testar a Opção 1 (IA) e a Opção 2 (Notas) para ver se criará o 'notas.txt'.
-
-### PASSO 3: CONFIGURAR O PENDRIVE (QUANDO O PASSO 1 E 2 ESTIVEREM 100%)
-
-1. Baixar a ISO oficial do Debian Linux (versão estável de terminal).
-2. Baixar o programa RUFUS no Windows (para gravar a ISO no USB).
-3. No Rufus: Selecionar o pendrive (8GB+), selecionar a ISO do Debian e ajustar a barra de "Tamanho da partição persistente" (deixar no mínimo 5 GB livres para o modelo e as notas).
-4. Gravar a ISO com persistência ativada.
-5. Copiar o 'main.py' e os arquivos do modelo baixado do Ollama para dentro da partição persistente do pendrive.
-6. Configurar o arquivo de boot do Linux (/etc/rc.local ou systemd) para ligar o Ollama e rodar 'python main.py' no automático.
-
-### COMO DAR BOOT EM QUALQUER PC:
-
-Plugar o USB com o PC desligado -> Ligar a máquina apertando F12, F11 ou DEL -> Escolher o Pendrive no menu -> O SACI vai iniciar sozinho.
+### COMO INICIAR EM OUTRO COMPUTADOR
+1. Conecte o pendrive com o computador desligado.
+2. Ligue a máquina e abra o menu de boot (geralmente `F12`, `F11`, `F2` ou `DEL`, conforme o fabricante).
+3. Selecione o pendrive USB para iniciar o sistema.
+4. Com o serviço do Ollama ativo, abra o terminal na pasta do `pocket-ops` e execute `python3 main.py`.
